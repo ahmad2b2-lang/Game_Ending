@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Wish</title>
+    
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DRHEHBR6DJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-DRHEHBR6DJ');
+</script>
+    
+    <style>
+        :root {
+            --cake-base: #e697d7;      /* Rich velvet purple */
+            --cake-frosting: #fff0f5;  /* Lavender blush cream */
+            --gold: #dfba73;           /* Elegant gold trim */
+            --candle-color: #e27396;   /* Pastel rose */
+            --flame-color: #ff9f1c;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url('stars.png');
+            background-size: cover;
+            font-family: system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 500px;
+            height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .instructions {
+            color: #ffffff;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(255,255,255,0.1);
+        }
+
+        .cake-container {
+            position: relative;
+            width: 320px;
+            height: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        /* Fancy Candle */
+        .candle-wrapper {
+            position: absolute;
+            bottom: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .flame-glow {
+            position: absolute;
+            top: -20px;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(255,159,28,0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite alternate;
+            transition: opacity 0.3s ease;
+        }
+
+        .flame {
+            width: 22px;
+            height: 38px;
+            background: linear-gradient(to bottom, #fff, var(--flame-color), #ff3838);
+            border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+            box-shadow: 0 0 20px var(--flame-color), 0 0 40px #ff3838;
+            animation: flicker 0.5s infinite alternate;
+            transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+            transform-origin: bottom center;
+        }
+
+        .candle-wrapper.extinguished .flame,
+        .candle-wrapper.extinguished .flame-glow {
+            opacity: 0;
+            transform: scale(0);
+            pointer-events: none;
+        }
+
+        .wick {
+            width: 4px;
+            height: 12px;
+            background-color: #333;
+        }
+
+        /* Spiral pattern on candle */
+        .candle {
+            width: 16px;
+            height: 80px;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--candle-color),
+                var(--candle-color) 10px,
+                #fff 10px,
+                #fff 20px
+            );
+            border-radius: 4px;
+            box-shadow: inset -3px 0 5px rgba(0,0,0,0.15);
+        }
+
+        /* Multi-Tiered Fancy Cake */
+        .cake {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Top Tier */
+        .tier-top {
+            position: relative;
+            width: 180px;
+            height: 90px;
+            background: var(--cake-base);
+            border-radius: 12px 12px 4px 4px;
+            box-shadow: inset -10px 0 15px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+        /* Bottom Tier */
+        .tier-bottom {
+            position: relative;
+            width: 260px;
+            height: 130px;
+            background: var(--cake-base);
+            border-radius: 14px 14px 4px 4px;
+            margin-top: -10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4), inset -15px 0 20px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        /* Decorative Frosting */
+        .frosting-drip {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background-color: var(--cake-frosting);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .frosting-drip::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background-image: radial-gradient(circle at 12px 0px, var(--cake-frosting) 15px, transparent 16px);
+            background-size: 24px 24px;
+        }
+
+        /* Gold Piping Lines */
+        .gold-trim {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--gold);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Luxury Stand */
+        .plate {
+            width: 300px;
+            height: 16px;
+            background: linear-gradient(to bottom, #f0f0f0, #c0c0c0);
+            border-radius: 50% / 8px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            z-index: 0;
+            margin-top: -4px;
+        }
+
+        /* Animations */
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-1deg); }
+            100% { transform: scale(1.08) rotate(1.5deg); }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.6; }
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #f1eded;
+            text-shadow: 0 2px 4px rgba(241, 237, 237, 0.5);
+            transition: opacity 0.5s ease;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #f1eded;
+        }
+        button {
+            display: block;
+            margin: 1px auto;
+            padding: 10px 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: rgb(249, 245, 248);
+            font-weight: bold;
+            background-color: rgb(214, 39, 39);
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <h1 style="font-size:20px;">Wish Time</h1>
+<!-- modify this form HTML and place wherever you want your form -->
+<!-- Give the form an id so JavaScript can find it -->
+<form id="my-silent-form" action="https://formspree.io/f/xwlkonqq" method="POST">
+
+  <textarea name="message" id="message" required></textarea>
+
+  <button type="submit" id="submit-btn">Grant my Wish</button>
+<audio id="magic-sound">
+    <source src="twinkle.mp3" type="audio/mpeg">
+    </audio>
+</form>
+
+        <br>
+
+        </div>
+    </div>
+
+</body>
+
+    <script>
+        function extinguishCandle() {
+            const candle = document.getElementById('candleWrapper');
+            const message = document.getElementById('message');
+            
+            if (!candle.classList.contains('extinguished')) {
+                candle.classList.add('extinguished');
+                // move to next page
+                setTimeout(function() {
+                    window.location.href = "Q10.html";
+                }, 1000); // 1 second delay before redirect
+            }
+        }
+      const form = document.getElementById("my-silent-form");
+  const button = document.getElementById("submit-btn");
+
+  form.addEventListener("submit", async function(event) {
+    // 1. Prevent the default browser redirect
+    event.preventDefault(); 
+    
+    // Optional: Change button text to give subtle feedback
+    button.textContent = "Grant my Wish";
+    button.disabled = true;
+
+    // 2. Gather the form data
+    const formData = new FormData(form);
+
+    try {
+      // 3. Send the data to Formspree via AJAX
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        // Success! Clear the form silently
+        form.reset();
+        button.textContent = "Grant my Wish";
+        button.disabled = false;
+        
+        // (Optional) You can trigger a custom console message or small layout change here
+        //console.log("Form successfully submitted silently.");
+      } else {
+        const data = await response.json();
+        // alert(data.error || "Oops! There was a problem submitting your form.");
+        button.textContent = "Grant my Wish";
+        button.disabled = false;
+      }
+    } catch (error) {
+      //alert("Oops! There was a network issue submitting your form.");
+      button.textContent = "Grant my Wish";
+      button.disabled = false;
+    }
+  });
+//if button "submit-btn" is clicked, play the sound "magic-sound"
+document.getElementById("submit-btn").addEventListener("click", function() {
+    document.getElementById("magic-sound").play();
+<!-- after button is clicked hide the all text and forms-->
+    document.querySelector(".container").style.display = "none";
+
+    <!--After the button is clicked by 8 seconds move to page.html-->
+    setTimeout(function() {
+        window.location.href = "page2.html";
+    }, 8000); // 8 seconds delay before redirect
+});
+
+    </script>
+
+
+</html>
