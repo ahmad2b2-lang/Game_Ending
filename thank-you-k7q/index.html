@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Thank You 🌸</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,6 +23,9 @@
       background: radial-gradient(circle at 50% 35%, #2b1d2e 0%, #191321 55%, #0f0c16 100%);
       color: #fff6f9;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: pan-x pan-y;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -806,6 +809,10 @@
       void flowerTrigger.offsetWidth;
       flowerTrigger.classList.add('pop');
     }
+
+    // iOS Safari ignores user-scalable=no, so block pinch gestures here
+    ['gesturestart', 'gesturechange'].forEach((type) =>
+      document.addEventListener(type, (e) => e.preventDefault(), { passive: false }));
 
     openBtn.addEventListener('click', () => {
       openBtn.classList.add('hidden');
